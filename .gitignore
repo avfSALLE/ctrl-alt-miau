@@ -1,0 +1,4 @@
+# Archivos temporales del editor
+*.swp
+*~
+.vscode/
