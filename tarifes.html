@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Preus per hora de cada zona, abonaments i carta de begudes i snacks.">
+    <meta name="keywords" content="cibercafè, gats, videojocs, consoles, coworking, cafè">
+    <title>Tarifes i carta - Ctrl+Alt+Miau</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Cabecera: logo, botones y menú -->
+    <header class="cabecera">
+        <div class="cabecera-barra">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.svg" alt="Logo de Ctrl+Alt+Miau" width="48" height="48">
+                <span class="logo-texto">Ctrl+Alt+Miau</span>
+            </a>
+            <div class="cabecera-botones">
+                <button type="button" id="btn-menu" class="boton-icono">Menú</button>
+                <button type="button" id="btn-modo" class="boton-icono">Mode clar</button>
+                <a href="es/tarifas.html" class="boton-icono">ES</a>
+            </div>
+        </div>
+        <nav id="menu" class="menu">
+            <ul>
+                <li><a href="index.html">Inici</a></li>
+                <li><a href="gats.html">Gats</a></li>
+                <li><a href="tarifes.html" class="activa">Tarifes</a></li>
+                <li><a href="reserves.html">Reserves</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="seccion">
+            <h1>Tarifes i carta</h1>
+            <p>Paga només pel temps que fas servir. Els preus són per persona i inclouen l'accés a la zona i la companyia dels gats. L'equip (PC o consola, cubicle o sofà) el tries quan fas la reserva.</p>
+        </section>
+
+        <div class="tarifes-contingut">
+
+            <!-- Tabla de precios por zona -->
+            <section class="seccion">
+                <h2>Preus per zona</h2>
+                <table class="taula-tarifes">
+                    <caption>Preus per persona i abonaments de cada zona</caption>
+                    <tr>
+                        <th>Zona</th>
+                        <th>1 h</th>
+                        <th>3 h</th>
+                        <th>Abonament 10 h</th>
+                    </tr>
+                    <tr>
+                        <td>Offline</td>
+                        <td>2 €</td>
+                        <td>5 €</td>
+                        <td>12 €</td>
+                    </tr>
+                    <tr>
+                        <td>Dev Lab</td>
+                        <td>2,50 €</td>
+                        <td>7 €</td>
+                        <td>18 €</td>
+                    </tr>
+                    <tr>
+                        <td>Gaming</td>
+                        <td>3,50 €</td>
+                        <td>10 €</td>
+                        <td>28 €</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Abonos y promociones -->
+            <aside class="seccion">
+                <h2>Abonaments i promocions</h2>
+                <ul>
+                    <li><strong>Dimarts estudiant:</strong> 20% de descompte amb el carnet d'estudiant.</li>
+                    <li><strong>A primera hora</strong> (els dimecres, de 15:00 a 16:00): la primera beguda és gratis.</li>
+                    <li><strong>Abonament 10 h:</strong> es pot fer servir en diferents dies durant un mes.</li>
+                </ul>
+            </aside>
+
+        </div>
+
+        <!-- Equipamiento de cada zona -->
+        <section class="seccion" id="equip">
+            <h2>L'equip de cada zona</h2>
+            <dl class="equip">
+                <dt>Gaming</dt>
+                <dd>4 PC amb Ryzen 5, 32 GB de RAM, RTX 5060, monitor de 27" a 165 Hz, teclat mecànic i auriculars.</dd>
+                <dd>2 consoles, una PS5 i una Nintendo Switch 2, cadascuna amb la seva tele de 55" i 4 comandaments.</dd>
+
+                <dt>Dev Lab</dt>
+                <dd>2 cubicles amb PC (Ryzen 7, 32 GB de RAM i doble monitor de 24"), amb Debian, Fedora o Windows 11 per triar en engegar.</dd>
+                <dd>2 cubicles amb Mac mini i doble monitor de 24", amb macOS.</dd>
+                <dd>De cada tipus n'hi ha un d'individual i un de doble.</dd>
+                <dd>Laboratori de xarxa aïllat: switch gestionable, un servidor amb màquines virtuals i diverses Raspberry Pi.</dd>
+
+                <dt>Offline</dt>
+                <dd>3 sofàs (2 de 2 places i 1 de 3), jocs de taula, còmics i manga.</dd>
+
+                <dt>Tot el local</dt>
+                <dd>Fibra d'1 Gbps i WiFi 6.</dd>
+            </dl>
+        </section>
+
+        <!-- Carta plegable -->
+        <section class="seccion">
+            <h2>La carta</h2>
+            <button type="button" id="btn-carta" class="btn-plegable">Carta de begudes i snacks ▼</button>
+            <div id="carta" class="plegable">
+                <div class="carta-columna">
+                    <h3>Begudes</h3>
+                    <ul>
+                        <li>Cafè o te verd, sol - 1 €</li>
+                        <li>Cafè o te negre amb llet fresca de vaca - 1,50 €</li>
+                        <li>Xocolata desfeta - 2 €</li>
+                        <li>Refresc - 2 €</li>
+                        <li>Cervesa de tirador - 2 €</li>
+                        <li>Xarrup de ratafia - 1,50 €</li>
+                    </ul>
+                </div>
+                <div class="carta-columna">
+                    <h3>Snacks</h3>
+                    <ul>
+                        <li>Galeta d'anous - 0,50 €</li>
+                        <li>Coca de sucre - 1 €</li>
+                        <li>Formatge amb codonyat - 2,50 €</li>
+                        <li>Torrada amb secallona - 2,50 €</li>
+                        <li>Entrepà de xolís - 3 €</li>
+                        <li>Girella arrebossada - 3,50 €</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página con el estilo de las teclas de la BIOS -->
+    <footer class="pie">
+        <p class="pie-teclas">
+            <a href="reserves.html"><span class="tecla">F10</span> Reservar</a>
+            <a href="index.html"><span class="tecla">ESC</span> Sortir</a>
+        </p>
+        <p>&copy; 2026 Ctrl+Alt+Miau. Cibercafè amb gats.</p>
+    </footer>
+
+</body>
+</html>

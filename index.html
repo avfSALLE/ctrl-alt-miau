@@ -2,9 +2,94 @@
 <html lang="ca">
 <head>
     <meta charset="UTF-8">
-    <title>Ctrl+Alt+Miau</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cibercafè amb gats: zona gaming, Dev Lab i zona Offline. Reinicia el teu dia.">
+    <meta name="keywords" content="cibercafè, gats, videojocs, consoles, coworking, cafè">
+    <title>Ctrl+Alt+Miau - Cibercafè amb gats</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
+
+    <!-- Cabecera: logo, botones y menú -->
+    <header class="cabecera">
+        <div class="cabecera-barra">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.svg" alt="Logo de Ctrl+Alt+Miau" width="48" height="48">
+                <span class="logo-texto">Ctrl+Alt+Miau</span>
+            </a>
+            <div class="cabecera-botones">
+                <button type="button" id="btn-menu" class="boton-icono">Menú</button>
+                <button type="button" id="btn-modo" class="boton-icono">Mode clar</button>
+                <a href="es/index.html" class="boton-icono">ES</a>
+            </div>
+        </div>
+        <nav id="menu" class="menu">
+            <ul>
+                <li><a href="index.html" class="activa">Inici</a></li>
+                <li><a href="gats.html">Gats</a></li>
+                <li><a href="tarifes.html">Tarifes</a></li>
+                <li><a href="reserves.html">Reserves</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Portada -->
+        <section class="hero">
+            <h1>Ctrl+Alt+Miau</h1>
+            <p class="eslogan">Reinicia el teu dia</p>
+            <p>Ordinadors, consoles, un racó per treballar i sis gats que et faran companyia. Vine a jugar, a programar o simplement a desconnectar.</p>
+            <a href="reserves.html" class="boton">Reservar lloc</a>
+        </section>
+
+        <!-- Presentación del local -->
+        <section class="seccion" id="qui-som">
+            <h2>Qui som</h2>
+            <img src="assets/img/local.jpg" alt="Interior del local amb ordinadors i un gat dormint sobre un sofà" width="600" height="400">
+            <p>Ctrl+Alt+Miau és un cibercafè inspirat en els <em>neko café</em> del Japó: un lloc on pots jugar, treballar o prendre alguna cosa mentre els gats campen lliurement pel local.</p>
+            <p>Aquí els gats (mixos o xins, com diem a casa nostra) són els amos del local. Tots han estat adoptats i viuen amb nosaltres.</p>
+            <p>Tenim tres zones: <strong>Gaming</strong>, amb PC i consoles; <strong>Dev Lab</strong>, amb cubicles per treballar i un laboratori de xarxa aïllat per desplegar projectes i fer proves sense por de trencar res; i <strong>Offline</strong>, sense pantalles, per llegir, parlar i estar amb els gats.</p>
+        </section>
+
+        <!-- Horario -->
+        <section class="seccion" id="horari">
+            <h2>Horari</h2>
+            <ul class="horari">
+                <li><strong>Dilluns:</strong> tancat</li>
+                <li><strong>Dimarts a divendres:</strong> 15:00 - 21:00</li>
+                <li><strong>Dissabte i diumenge:</strong> 08:00 - 14:00</li>
+            </ul>
+	    <p>Les tardes entre setmana, porta els amics: és perillós jugar-hi sol!</p>
+            <p>Els matins de cap de setmana són ideals per treballar amb calma al Dev Lab.</p>
+            <p>Els menors d'edat han de venir acompanyats dels pares, del tutor legal o d'un adult autoritzat per ells.</p>
+        </section>
+
+        <!-- Gato aleatorio desde la API TheCatAPI -->
+        <section class="seccion" id="mixet">
+            <h2>Coneix un mixet</h2>
+            <p>Mentre esperes la teva visita, aquí tens un gat a l'atzar d'arreu del món.</p>
+            <figure class="api-gat">
+                <img id="foto-api" src="assets/logo.svg" alt="Foto d'un gat a l'atzar" width="400" height="300">
+                <figcaption id="estat-api">Carregant...</figcaption>
+            </figure>
+            <button type="button" id="btn-api" class="boton">Un altre mixet</button>
+        </section>
+
+    </main>
+
+    <!-- Pie de página con el estilo de las teclas de la BIOS -->
+    <footer class="pie">
+        <p class="pie-teclas">
+            <a href="reserves.html"><span class="tecla">F10</span> Reservar</a>
+            <a href="index.html"><span class="tecla">ESC</span> Sortir</a>
+        </p>
+        <p>&copy; 2026 Ctrl+Alt+Miau. Cibercafè amb gats.</p>
+    </footer>
 
 </body>
 </html>

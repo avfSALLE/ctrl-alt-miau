@@ -17,7 +17,7 @@ Proyecto final (ENDTERM) del módulo M04-Lenguajes de Marcas, de ASIR, en LA Sal
 |---|---|
 | **Temática** | Web de negocio de un cibercafé con gatos: zona de ordenadores y consolas con gatos que viven en el local, siguiendo el modelo de los *neko café* japoneses. |
 | **Objetivo** | Dar a conocer el local y sus gatos, permitir filtrar los gatos por la zona donde suelen estar, consultar tarifas y carta, y reservar un puesto mediante un formulario. |
-| **Target** | Público principal: jóvenes y adultos de 16 a 45 años aficionados a los videojuegos. Público secundario: amantes de los gatos de cualquier edad (menores de 16, acompañados de un adulto). |
+| **Target** | Público principal: jóvenes y adultos de 16 a 45 años aficionados a los videojuegos. Público secundario: amantes de los gatos de cualquier edad (los menores de edad deben venir acompañados de sus padres, de su tutor legal o de un adulto autorizado por ellos). |
 | **Alcance** | Local: Un único local físico que da servicio a su comarca. |
 | **Nombre del sitio** | Ctrl+Alt+Miau. Eslogan: *Reinicia el teu dia*. |
 | **Logo del sitio** | [`assets/logo.svg`](assets/logo.svg) *(pendiente)*: tres teclas en pixel art [Ctrl] [Alt] [Miau], con un gato en la última. |
