@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Precios por hora de cada zona, abonos y carta de bebidas y snacks.">
+    <meta name="keywords" content="cibercafé, gatos, videojuegos, consolas, coworking, café">
+    <title>Tarifas y carta - Ctrl+Alt+Miau</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Cabecera: logo, botones y menú -->
+    <header class="cabecera">
+        <div class="cabecera-barra">
+            <a href="index.html" class="logo">
+                <img src="../assets/logo.svg" alt="Ctrl+Alt+Miau" width="164" height="42">
+            </a>
+            <div class="cabecera-botones">
+                <button type="button" id="btn-menu" class="boton-icono">Menú</button>
+                <button type="button" id="btn-modo" class="boton-icono">Modo claro</button>
+                <a href="../tarifes.html" class="boton-icono">CA</a>
+            </div>
+        </div>
+        <nav id="menu" class="menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="gatos.html">Gatos</a></li>
+                <li><a href="tarifas.html" class="activa">Tarifas</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="seccion">
+            <h1>Tarifas y carta</h1>
+            <p>Paga solo por el tiempo que usas. Los precios son por persona e incluyen el acceso a la zona y la compañía de los gatos. El equipo (PC o consola, cubículo o sofá) lo eliges al hacer la reserva.</p>
+        </section>
+
+        <div class="tarifes-contingut">
+
+            <!-- Tabla de precios por zona -->
+            <section class="seccion">
+                <h2>Precios por zona</h2>
+                <table class="taula-tarifes">
+                    <caption>Precios por persona y abonos de cada zona</caption>
+                    <tr>
+                        <th>Zona</th>
+                        <th>1 h</th>
+                        <th>3 h</th>
+                        <th>Abono 10 h</th>
+                    </tr>
+                    <tr>
+                        <td>Offline</td>
+                        <td>2 €</td>
+                        <td>5 €</td>
+                        <td>12 €</td>
+                    </tr>
+                    <tr>
+                        <td>Dev Lab</td>
+                        <td>2,50 €</td>
+                        <td>7 €</td>
+                        <td>18 €</td>
+                    </tr>
+                    <tr>
+                        <td>Gaming</td>
+                        <td>3,50 €</td>
+                        <td>10 €</td>
+                        <td>28 €</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Abonos y promociones -->
+            <aside class="seccion">
+                <h2>Abonos y promociones</h2>
+                <ul>
+                    <li><strong>Martes estudiante:</strong> 20% de descuento con el carné de estudiante.</li>
+                    <li><strong>A primera hora</strong> (los miércoles, de 15:00 a 16:00): la primera bebida es gratis.</li>
+                    <li><strong>Abono 10 h:</strong> se puede usar en días distintos durante un mes.</li>
+                </ul>
+            </aside>
+
+        </div>
+
+        <!-- Equipamiento de cada zona -->
+        <section class="seccion" id="equip">
+            <h2>El equipo de cada zona</h2>
+            <dl class="equip">
+                <dt>Gaming</dt>
+                <dd>4 PC con Ryzen 5, 32 GB de RAM, RTX 5060, monitor de 27" a 165 Hz, teclado mecánico y auriculares.</dd>
+                <dd>2 consolas, una PS5 y una Nintendo Switch 2, cada una con su tele de 55" y 4 mandos.</dd>
+
+                <dt>Dev Lab</dt>
+                <dd>2 cubículos con PC (Ryzen 7, 32 GB de RAM y doble monitor de 24"), con Debian, Fedora o Windows 11 a elegir al arrancar.</dd>
+                <dd>2 cubículos con Mac mini y doble monitor de 24", con macOS.</dd>
+                <dd>De cada tipo hay uno individual y uno doble.</dd>
+                <dd>Laboratorio de red aislado: switch gestionable, un servidor con máquinas virtuales y varias Raspberry Pi.</dd>
+
+                <dt>Offline</dt>
+                <dd>3 sofás (2 de 2 plazas y 1 de 3), juegos de mesa, cómics y manga.</dd>
+
+                <dt>Todo el local</dt>
+                <dd>Fibra de 1 Gbps y WiFi 6.</dd>
+            </dl>
+        </section>
+
+        <!-- Carta plegable -->
+        <section class="seccion">
+            <h2>La carta</h2>
+            <button type="button" id="btn-carta" class="btn-plegable">Carta de bebidas y snacks ▼</button>
+            <div id="carta" class="plegable">
+                <div class="carta-columna">
+                    <h3>Bebidas</h3>
+                    <ul>
+                        <li>Café o té verde, solo - 1 €</li>
+                        <li>Café o té negro con leche fresca de vaca - 1,50 €</li>
+                        <li>Chocolate a la taza - 2 €</li>
+                        <li>Refresco - 2 €</li>
+                        <li>Caña de cerveza - 2 €</li>
+                        <li>Chupito de ratafía - 1,50 €</li>
+                    </ul>
+                </div>
+                <div class="carta-columna">
+                    <h3>Snacks</h3>
+                    <ul>
+                        <li>Galleta de nueces - 0,50 €</li>
+                        <li>Coca de azúcar - 1 €</li>
+                        <li>Queso con membrillo - 2,50 €</li>
+                        <li>Tostada con secallona - 2,50 €</li>
+                        <li>Bocadillo de xolís - 3 €</li>
+                        <li>Girella rebozada - 3,50 €</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página con el estilo de las teclas de la BIOS -->
+    <footer class="pie">
+        <p class="pie-teclas">
+            <a href="reservas.html"><span class="tecla">F10</span> Reservar</a>
+            <a href="index.html"><span class="tecla">ESC</span> Salir</a>
+        </p>
+        <p>&copy; 2026 Ctrl+Alt+Miau. Cibercafé con gatos.</p>
+    </footer>
+
+</body>
+</html>

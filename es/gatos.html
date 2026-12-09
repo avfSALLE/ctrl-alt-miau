@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce a los seis gatos que viven en Ctrl+Alt+Miau y su zona preferida.">
+    <meta name="keywords" content="cibercafé, gatos, videojuegos, consolas, coworking, café">
+    <title>Nuestros gatos - Ctrl+Alt+Miau</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Cabecera: logo, botones y menú -->
+    <header class="cabecera">
+        <div class="cabecera-barra">
+            <a href="index.html" class="logo">
+                <img src="../assets/logo.svg" alt="Ctrl+Alt+Miau" width="164" height="42">
+            </a>
+            <div class="cabecera-botones">
+                <button type="button" id="btn-menu" class="boton-icono">Menú</button>
+                <button type="button" id="btn-modo" class="boton-icono">Modo claro</button>
+                <a href="../gats.html" class="boton-icono">CA</a>
+            </div>
+        </div>
+        <nav id="menu" class="menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="gatos.html" class="activa">Gatos</a></li>
+                <li><a href="tarifas.html">Tarifas</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="seccion">
+            <h1>Nuestros gatos</h1>
+            <p>En el local viven tres gatos y tres gatas, y cada uno tiene su zona preferida. Búscalos por su nombre o filtra por zona para saber con quién coincidirás.</p>
+        </section>
+
+        <!-- Buscador y filtro por zona -->
+        <section class="seccion filtre">
+            <h2>Encuentra tu gato</h2>
+            <label for="buscador">Buscar por nombre</label>
+            <input type="search" id="buscador" placeholder="Ej: Debian">
+            <div class="botons-zona">
+                <button type="button" class="btn-zona activa" data-zona="tots">Todos</button>
+                <button type="button" class="btn-zona" data-zona="gaming">Gaming</button>
+                <button type="button" class="btn-zona" data-zona="devlab">Dev Lab</button>
+                <button type="button" class="btn-zona" data-zona="offline">Offline</button>
+            </div>
+            <p id="comptador">Mostrando 6 gatos</p>
+        </section>
+
+        <!-- Tarjetas de los gatos -->
+        <section class="seccion">
+            <h2>Squad</h2>
+            <div class="graella-gats">
+                <article class="targeta-gat" data-zona="offline">
+                    <img src="../assets/img/debian.jpg" alt="Foto de Debian, gato dormilón" width="800" height="800">
+                    <h3>Debian</h3>
+                    <p class="etiqueta">Offline</p>
+                    <p class="info-gat">Gato · Dormilón</p>
+                    <p>El más estable de todos: no se mueve nunca de su cojín de la zona Offline.</p>
+                </article>
+
+                <article class="targeta-gat" data-zona="offline">
+                    <img src="../assets/img/suse.jpg" alt="Foto de Suse, gata prudente" width="800" height="800">
+                    <h3>Suse</h3>
+                    <p class="etiqueta">Offline</p>
+                    <p class="info-gat">Gata · Prudente</p>
+                    <p>Nunca da un paso sin estar segura, y siempre sabe volver atrás... por si acaso.</p>
+                </article>
+
+                <article class="targeta-gat" data-zona="gaming">
+                    <img src="../assets/img/fedora.jpg" alt="Foto de Fedora, gata juguetona" width="800" height="800">
+                    <h3>Fedora</h3>
+                    <p class="etiqueta">Gaming</p>
+                    <p class="info-gat">Gata · Juguetona</p>
+                    <p>Se estira antes de cada partida: siempre lista para el juguete más nuevo. Si encuentras una pelota bajo tu mesa, es suya.</p>
+                </article>
+
+                <article class="targeta-gat" data-zona="gaming">
+                    <img src="../assets/img/mint.jpg" alt="Foto de Mint, gato mimoso" width="800" height="800">
+                    <h3>Mint</h3>
+                    <p class="etiqueta">Gaming</p>
+                    <p class="info-gat">Gato · Mimoso</p>
+                    <p>El más amable con los recién llegados: se deja acariciar por todo el mundo. Ideal si es tu primera visita.</p>
+                </article>
+
+                <article class="targeta-gat" data-zona="devlab">
+                    <img src="../assets/img/kali.jpg" alt="Foto de Kali, gata curiosa" width="800" height="800">
+                    <h3>Kali</h3>
+                    <p class="etiqueta">Dev Lab</p>
+                    <p class="info-gat">Gata · Curiosa</p>
+                    <p>Mete el hocico en todos los cables y en todas las cajas, y a veces se queda dormida dentro. Vigila tu teclado.</p>
+                </article>
+
+                <article class="targeta-gat" data-zona="devlab">
+                    <img src="../assets/img/arch.jpg" alt="Foto de Arch, gato tímido" width="800" height="800">
+                    <h3>Arch</h3>
+                    <p class="etiqueta">Dev Lab</p>
+                    <p class="info-gat">Gato · Tímido</p>
+                    <p>Solo se deja tocar por los expertos. Si consigues que se acerque, ya eres de los nuestros.</p>
+                </article>
+            </div>
+            <p id="sense-resultats" class="avis" hidden>Ningún gato coincide con la búsqueda.</p>
+        </section>
+
+    </main>
+
+    <!-- Pie de página con el estilo de las teclas de la BIOS -->
+    <footer class="pie">
+        <p class="pie-teclas">
+            <a href="reservas.html"><span class="tecla">F10</span> Reservar</a>
+            <a href="index.html"><span class="tecla">ESC</span> Salir</a>
+        </p>
+        <p>&copy; 2026 Ctrl+Alt+Miau. Cibercafé con gatos.</p>
+    </footer>
+
+</body>
+</html>

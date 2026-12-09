@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reserva tu sitio en la zona Gaming, Dev Lab u Offline.">
+    <meta name="keywords" content="cibercafé, gatos, videojuegos, consolas, coworking, café">
+    <title>Reservas - Ctrl+Alt+Miau</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Cabecera: logo, botones y menú -->
+    <header class="cabecera">
+        <div class="cabecera-barra">
+            <a href="index.html" class="logo">
+                <img src="../assets/logo.svg" alt="Ctrl+Alt+Miau" width="164" height="42">
+            </a>
+            <div class="cabecera-botones">
+                <button type="button" id="btn-menu" class="boton-icono">Menú</button>
+                <button type="button" id="btn-modo" class="boton-icono">Modo claro</button>
+                <a href="../reserves.html" class="boton-icono">CA</a>
+            </div>
+        </div>
+        <nav id="menu" class="menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="gatos.html">Gatos</a></li>
+                <li><a href="tarifas.html">Tarifas</a></li>
+                <li><a href="reservas.html" class="activa">Reservas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="seccion">
+            <h1>Reserva tu sitio</h1>
+            <p>Rellena el formulario y te confirmaremos la reserva por correo. Los campos con * son obligatorios.</p>
+            <p>Los menores de edad deben venir acompañados de sus padres, de su tutor legal o de un adulto autorizado por ellos.</p>
+        </section>
+
+        <div class="reserves-contingut">
+
+            <!-- Formulario de reserva con estilo de pantalla SETUP -->
+            <section class="seccion">
+                <h2>Setup de la reserva</h2>
+                <form id="form-reserva" class="formulari" action="#" method="post">
+                    <fieldset>
+                        <legend>Datos de la reserva</legend>
+
+                        <label for="nom">Nombre *</label>
+                        <input type="text" id="nom" name="nom" minlength="2" required>
+
+                        <label for="correu">Correo electrónico *</label>
+                        <input type="email" id="correu" name="correu" placeholder="nombre@ejemplo.com" required>
+
+                        <label for="data">Fecha *</label>
+                        <input type="date" id="data" name="data" required>
+
+                        <label for="hora">Hora *</label>
+                        <input type="time" id="hora" name="hora" min="08:00" max="20:00" required>
+                        <p class="ajuda">Martes a viernes de 15:00 a 21:00. Sábado y domingo de 08:00 a 14:00. Lunes cerrado.</p>
+
+                        <label for="zona">Zona y equipo *</label>
+                        <select id="zona" name="zona" required>
+                            <option value="">Selecciona una opción</option>
+                            <optgroup label="Gaming">
+                                <option value="gaming-pc">PC (1 persona)</option>
+                                <option value="gaming-ps5">PS5 (hasta 4 personas)</option>
+                                <option value="gaming-switch">Nintendo Switch 2 (hasta 4 personas)</option>
+                            </optgroup>
+                            <optgroup label="Dev Lab">
+                                <option value="devlab-pc-1">Cubículo individual con PC (Linux o Windows)</option>
+                                <option value="devlab-mac-1">Cubículo individual con Mac</option>
+                                <option value="devlab-pc-2">Cubículo doble con PC (Linux o Windows)</option>
+                                <option value="devlab-mac-2">Cubículo doble con Mac</option>
+                            </optgroup>
+                            <optgroup label="Offline">
+                                <option value="offline-2">Sofá de 2 personas</option>
+                                <option value="offline-3">Sofá de 3 personas</option>
+                            </optgroup>
+                        </select>
+
+                        <label for="comentaris">Comentarios</label>
+                        <textarea id="comentaris" name="comentaris" rows="4"></textarea>
+
+                        <div class="casella">
+                            <input type="checkbox" id="normes" name="normes" required>
+                            <label for="normes">Acepto las normas de convivencia con los gatos *</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="formulari-botons">
+                        <button type="submit" class="boton">Enviar</button>
+                        <button type="reset" class="boton boton-secundari">Borrar</button>
+                    </div>
+                </form>
+                <p id="missatge-form" class="avis" hidden></p>
+            </section>
+
+            <!-- Normas de convivencia -->
+            <aside class="seccion">
+                <h2>Normas de convivencia</h2>
+                <ol>
+                    <li>No despiertes a los gatos cuando duermen.</li>
+                    <li>No les des comida: tienen su dieta.</li>
+                    <li>Si un gato se sube a tu mesa, puedes apartarlo con suavidad.</li>
+                    <li>No los cojas en brazos si no quieren.</li>
+                    <li>Lávate las manos antes y después de tocarlos.</li>
+                </ol>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- Pie de página con el estilo de las teclas de la BIOS -->
+    <footer class="pie">
+        <p class="pie-teclas">
+            <a href="reservas.html"><span class="tecla">F10</span> Reservar</a>
+            <a href="index.html"><span class="tecla">ESC</span> Salir</a>
+        </p>
+        <p>&copy; 2026 Ctrl+Alt+Miau. Cibercafé con gatos.</p>
+    </footer>
+
+</body>
+</html>

@@ -20,7 +20,7 @@ Proyecto final (ENDTERM) del módulo M04-Lenguajes de Marcas, de ASIR, en LA Sal
 | **Target** | Público principal: jóvenes y adultos de 16 a 45 años aficionados a los videojuegos. Público secundario: amantes de los gatos de cualquier edad (los menores de edad deben venir acompañados de sus padres, de su tutor legal o de un adulto autorizado por ellos). |
 | **Alcance** | Local: Un único local físico que da servicio a su comarca. |
 | **Nombre del sitio** | Ctrl+Alt+Miau. Eslogan: *Reinicia el teu dia*. |
-| **Logo del sitio** | [`assets/logo.svg`](assets/logo.svg) *(pendiente)*: tres teclas en pixel art [Ctrl] [Alt] [Miau], con un gato en la última. |
+| **Logo del sitio** | [`assets/logo.svg`](assets/logo.svg): las teclas [Ctrl] [Alt] [Miau] en pixel art, como en un teclado, con un gato en la última. El favicon ([`assets/favicon.svg`](assets/favicon.svg)) es solo la tecla del gato. |
 | **Paleta de colores** | Paleta CGA, la de las BIOS de los PC antiguos (ver tabla de abajo). |
 | **Nombre y URL API externa** | TheCatAPI: `https://api.thecatapi.com/v1/images/search` |
 | **Tipografía principal** | VT323 (Google Fonts) para títulos, botones y menú. H1: 2.5rem (40px), H2: 2rem (32px), H3: 1.5rem (24px). |
@@ -110,7 +110,8 @@ He hecho los bocetos con draw.io: cuatro páginas, cada una en versión móvil y
 ├── js/
 │   └── main.js           Interacción (menú, modo oscuro, filtro, API, formulario)
 ├── assets/
-│   ├── logo.svg
+│   ├── logo.svg          Logo (teclas Ctrl Alt Miau)
+│   ├── favicon.svg       Icono de la pestaña (tecla del gato)
 │   ├── img/              Fotos de los gatos y del local
 │   └── bocetos/          Bocetos en PNG y archivo draw.io
 └── README.md
