@@ -1,3 +1,52 @@
-/* ==========================================================
+/* ---------------------------------------------------------
    Reset: pone a cero los estilos por defecto del navegador
-   ========================================================== */
+   --------------------------------------------------------- */
+
+/* El ancho y el alto incluyen el padding y el borde */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Sin márgenes por defecto */
+body,
+h1, h2, h3,
+p,
+ul, ol, dl, dd,
+figure,
+fieldset {
+    margin: 0;
+}
+
+ul,
+ol,
+fieldset,
+legend {
+    padding: 0;
+}
+
+/* Las imágenes y los vídeos no se salen de su contenedor */
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Los formularios usan la misma letra que el resto de la página */
+input,
+select,
+textarea,
+button {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+table {
+    border-collapse: collapse;
+}

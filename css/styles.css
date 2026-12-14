@@ -1,3 +1,344 @@
-/* ==========================================================
+/* -------------------------------------------------------------
    Ctrl+Alt+Miau - Hoja de estilos
-   ========================================================== */
+   Estética de pantalla de BIOS (paleta CGA). Mobile-first:
+   primero el móvil y a partir de 768px el diseño de escritorio.
+   ------------------------------------------------------------- */
+
+/* ----------------------------------------------------------
+   1. Variables (modo oscuro, el de por defecto)
+   ---------------------------------------------------------- */
+:root {
+    /* Colores */
+    --color-fondo: #0000AA;
+    --color-fondo-oscuro: #000080;
+    --color-barra: #00AAAA;
+    --color-barra-texto: #000000;
+    --color-menu: #AAAAAA;
+    --color-menu-texto: #0000AA;
+    --color-activa-fondo: #0000AA;
+    --color-activa-texto: #FFFFFF;
+    --color-texto: #FFFFFF;
+    --color-texto-suave: #C8C8C8;
+    --color-destacado: #FFFF55;
+    --color-boton: #AA0000;
+    --color-boton-texto: #FFFF55;
+    --color-gato: #FF77A8;
+    --color-borde: #AAAAAA;
+    --color-error: #FF5555;
+    --color-ok: #55FF55;
+    --color-sombra: #000000;
+
+    /* Degradados */
+    --degradado-barra: linear-gradient(90deg, #00AAAA, #008888);
+    --degradado-hero: linear-gradient(160deg, #000066 0%, #0000AA 60%, #0000CC 100%);
+
+    /* Tipografías */
+    --fuente-titulos: "VT323", monospace;
+    --fuente-texto: "IBM Plex Sans", Arial, sans-serif;
+
+    /* Espaciados (mínimo 8px entre elementos y 16px con el borde) */
+    --espacio-xs: 0.5rem;   /* 8px */
+    --espacio-s: 1rem;      /* 16px */
+    --espacio-m: 1.5rem;    /* 24px */
+    --espacio-l: 2rem;      /* 32px */
+
+    /* Otros */
+    --ancho-max: 1100px;
+    --alto-tactil: 48px;    /* zona táctil mínima */
+    --sombra-tecla: 4px 4px 0 var(--color-sombra);
+}
+
+
+/* ----------------------------------------------------------
+   2. Estilos generales
+   ---------------------------------------------------------- */
+body {
+    /* Grid para la estructura general: cabecera, contenido y pie */
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 100%;   /* nada puede ser más ancho que la pantalla */
+    min-height: 100vh;
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+
+a {
+    color: var(--color-destacado);
+}
+
+/* Foco visible al navegar con el teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--color-destacado);
+    outline-offset: 2px;
+}
+
+
+/* ----------------------------------------------------------
+   3. Textos
+   ---------------------------------------------------------- */
+h1, h2, h3 {
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--color-destacado);
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+
+/* ----------------------------------------------------------
+   4. Cabecera y menú
+   ---------------------------------------------------------- */
+.cabecera-barra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-xs);
+    padding: var(--espacio-xs) var(--espacio-s);
+    background: var(--degradado-barra);
+}
+
+.logo img {
+    width: auto;
+    height: 36px;
+}
+
+.cabecera-botones {
+    display: flex;
+    gap: var(--espacio-xs);
+}
+
+.boton-icono {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: var(--alto-tactil);
+    min-height: var(--alto-tactil);
+    padding: 0 0.75rem;
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+    color: var(--color-texto);
+    text-decoration: none;
+    background-color: var(--color-fondo);
+    border: 2px solid var(--color-sombra);
+}
+
+/* En el móvil el menú está plegado hasta que se pulsa "Menú" */
+.menu {
+    display: none;
+    background-color: var(--color-menu);
+}
+
+.menu.abierto {
+    display: block;
+}
+
+.menu ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    min-height: var(--alto-tactil);
+    padding: 0.5rem var(--espacio-s);
+    font-family: var(--fuente-titulos);
+    font-size: 1.5rem;
+    color: var(--color-menu-texto);
+    text-decoration: none;
+}
+
+/* Página en la que estamos: pestaña invertida, como en la BIOS */
+.menu a.activa {
+    color: var(--color-activa-texto);
+    background-color: var(--color-activa-fondo);
+}
+
+
+/* ----------------------------------------------------------
+   5. Estructura de las páginas
+   ---------------------------------------------------------- */
+main {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: var(--espacio-m);
+    width: 100%;
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    padding: var(--espacio-m) var(--espacio-s);
+}
+
+.seccion {
+    padding: var(--espacio-m) var(--espacio-s);
+    border: 3px double var(--color-borde);
+}
+
+/* Separación entre los elementos de dentro de cada sección */
+.seccion > * + *,
+.hero-texto > * + * {
+    margin-top: var(--espacio-s);
+}
+
+/* Portada */
+.hero {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: var(--espacio-l);
+    align-items: center;
+    padding: var(--espacio-l) var(--espacio-s);
+    background: var(--degradado-hero);
+    border: 3px double var(--color-borde);
+}
+
+.eslogan {
+    font-family: var(--fuente-titulos);
+    font-size: 1.75rem;
+    color: var(--color-gato);
+}
+
+.hero-video {
+    justify-self: center;
+    max-width: 260px;
+}
+
+.hero-video video {
+    width: 100%;
+    border: 8px solid var(--color-menu);
+    box-shadow: var(--sombra-tecla);
+}
+
+.hero-video figcaption {
+    margin-top: var(--espacio-xs);
+    font-size: 0.875rem;
+    text-align: center;
+    color: var(--color-texto-suave);
+}
+
+/* Rejilla de las tarjetas de los gatos */
+.graella-gats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-s);
+}
+
+/* Tarifas y reservas: contenido principal + columna lateral */
+.tarifes-contingut,
+.reserves-contingut {
+    display: grid;
+    gap: var(--espacio-m);
+    align-items: start;
+}
+
+
+/* ----------------------------------------------------------
+   6. Pie de página
+   ---------------------------------------------------------- */
+.pie {
+    display: grid;
+    gap: var(--espacio-xs);
+    padding: var(--espacio-s);
+    font-size: 0.875rem;
+    text-align: center;
+    color: var(--color-menu-texto);
+    background-color: var(--color-menu);
+}
+
+.pie-teclas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espacio-m);
+}
+
+.pie-teclas a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espacio-xs);
+    min-height: var(--alto-tactil);
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.tecla {
+    padding: 0 var(--espacio-xs);
+    color: var(--color-activa-texto);
+    background-color: var(--color-activa-fondo);
+}
+
+
+/* ----------------------------------------------------------
+   Escritorio: a partir de 768px
+   ---------------------------------------------------------- */
+@media (min-width: 768px) {
+
+    .logo img {
+        height: 42px;
+    }
+
+    /* El menú siempre visible, en una fila de pestañas */
+    #btn-menu {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .menu ul {
+        flex-direction: row;
+        max-width: var(--ancho-max);
+        margin: 0 auto;
+        padding: 0 var(--espacio-s);
+    }
+
+    .menu a {
+        padding: 0.5rem var(--espacio-m);
+    }
+
+    main {
+        padding: var(--espacio-l) var(--espacio-s);
+    }
+
+    .seccion {
+        padding: var(--espacio-m);
+    }
+
+    .hero {
+        grid-template-columns: 3fr 2fr;
+        padding: var(--espacio-l);
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    .graella-gats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tarifes-contingut,
+    .reserves-contingut {
+        grid-template-columns: 2fr 1fr;
+    }
+}
