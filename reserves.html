@@ -41,7 +41,7 @@
         <section class="seccion">
             <h1>Reserva el teu lloc</h1>
             <p>Omple el formulari i et confirmarem la reserva per correu. Els camps amb * són obligatoris.</p>
-            <p>Els menors d'edat han de venir acompanyats dels pares, del tutor legal o d'un adult autoritzat per ells.</p>
+            <p>Els menors d'edat han de venir acompanyats dels pares, del tutor legal o d'un adult autoritzat per ells. A partir de les 22:00, només majors d'edat.</p>
         </section>
 
         <div class="reserves-contingut">
@@ -63,8 +63,8 @@
                         <input type="date" id="data" name="data" required>
 
                         <label for="hora">Hora *</label>
-                        <input type="time" id="hora" name="hora" min="08:00" max="20:00" required>
-                        <p class="ajuda">Dimarts a divendres de 15:00 a 21:00. Dissabte i diumenge de 08:00 a 14:00. Dilluns tancat.</p>
+                        <input type="time" id="hora" name="hora" min="10:00" max="23:00" required>
+                        <p class="ajuda">Pots reservar fins a una hora abans de tancar. Dimarts a dijous de 16:00 a 22:00; divendres de 16:00 a 00:00; dissabte de 10:00 a 14:00 i de 17:00 a 00:00; diumenge de 10:00 a 14:00. Dilluns tancat.</p>
 
                         <label for="zona">Zona i equip *</label>
                         <select id="zona" name="zona" required>
@@ -112,6 +112,7 @@
                     <li>Si un gat s'enfila a la teva taula, pots apartar-lo amb suavitat.</li>
                     <li>No els agafis en braços si no volen.</li>
                     <li>Renta't les mans abans i després de tocar-los.</li>
+                    <li>Els gats tenen una sala de descans on no es pot entrar: si hi van, és que volen estar tranquils.</li>
                 </ol>
             </aside>
 
