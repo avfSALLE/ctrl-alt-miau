@@ -1,8 +1,8 @@
-/* -------------------------------------------------------------
+/* ==========================================================
    Ctrl+Alt+Miau - Hoja de estilos
    Estética de pantalla de BIOS (paleta CGA). Mobile-first:
    primero el móvil y a partir de 768px el diseño de escritorio.
-   ------------------------------------------------------------- */
+   ========================================================== */
 
 /* ----------------------------------------------------------
    1. Variables (modo oscuro, el de por defecto)
@@ -288,6 +288,447 @@ main {
 
 
 /* ----------------------------------------------------------
+   7. Botones
+   ---------------------------------------------------------- */
+.boton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: var(--alto-tactil);
+    padding: 0.5rem var(--espacio-m);
+    font-family: var(--fuente-titulos);
+    font-size: 1.5rem;
+    color: var(--color-boton-texto);
+    text-decoration: none;
+    background-color: var(--color-boton);
+    border: 2px solid var(--color-sombra);
+    box-shadow: var(--sombra-tecla);
+    transition: transform 0.1s, box-shadow 0.1s, filter 0.2s;
+}
+
+.boton-secundari {
+    color: var(--color-texto);
+    background-color: transparent;
+    border-color: var(--color-borde);
+}
+
+/* Al pasar el ratón se ilumina y al pulsar se "hunde" como una tecla */
+.boton:hover,
+.boton-icono:hover,
+.btn-zona:hover,
+.btn-plegable:hover {
+    filter: brightness(1.25);
+}
+
+.boton:active,
+.boton-icono:active,
+.btn-zona:active,
+.btn-plegable:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+.boton-icono,
+.btn-zona,
+.btn-plegable {
+    transition: transform 0.1s, filter 0.2s;
+}
+
+.menu a {
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.menu a:hover {
+    color: var(--color-activa-texto);
+    background-color: var(--color-fondo-oscuro);
+}
+
+.pie-teclas a:hover .tecla {
+    color: var(--color-boton-texto);
+    background-color: var(--color-boton);
+}
+
+
+/* ----------------------------------------------------------
+   8. Animación: cursor que parpadea, como en la BIOS
+   ---------------------------------------------------------- */
+@keyframes parpadeo {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0;
+    }
+}
+
+.hero h1::after,
+.carregant::after {
+    content: "_";
+    color: var(--color-destacado);
+    animation: parpadeo 1s infinite;
+}
+
+
+/* ----------------------------------------------------------
+   9. Portada: horario y gato de la API
+   ---------------------------------------------------------- */
+#qui-som img {
+    border: 4px solid var(--color-borde);
+}
+
+.horari {
+    display: grid;
+    gap: var(--espacio-xs);
+    list-style: none;
+}
+
+.horari li {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--espacio-xs);
+    padding: var(--espacio-xs) var(--espacio-s);
+    background-color: var(--color-fondo-oscuro);
+    border-left: 4px solid var(--color-destacado);
+}
+
+.api-gat {
+    display: grid;
+    gap: var(--espacio-xs);
+    justify-items: center;
+}
+
+.api-gat img {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background-color: var(--color-fondo-oscuro);
+    border: 4px solid var(--color-borde);
+}
+
+.api-gat figcaption {
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+}
+
+/* Mensaje de error (lo pone el JS) */
+.error {
+    color: var(--color-error);
+}
+
+
+/* ----------------------------------------------------------
+   10. Gatos: filtro y tarjetas
+   ---------------------------------------------------------- */
+.filtre label {
+    display: block;
+    font-weight: 600;
+}
+
+.filtre input {
+    margin-top: var(--espacio-xs);
+}
+
+.botons-zona {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-xs);
+}
+
+.btn-zona {
+    min-height: var(--alto-tactil);
+    padding: 0 var(--espacio-s);
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+    color: var(--color-menu-texto);
+    background-color: var(--color-menu);
+    border: 2px solid var(--color-sombra);
+}
+
+/* Zona seleccionada: invertida como la página activa del menú */
+.btn-zona.activa {
+    color: var(--color-activa-texto);
+    background-color: var(--color-activa-fondo);
+    border-color: var(--color-destacado);
+}
+
+#comptador {
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+    color: var(--color-destacado);
+}
+
+.targeta-gat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-xs);
+    padding: var(--espacio-s);
+    background-color: var(--color-fondo-oscuro);
+    border: 2px solid var(--color-borde);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.targeta-gat:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-destacado);
+}
+
+.targeta-gat img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.etiqueta {
+    align-self: flex-start;
+    padding: 0 var(--espacio-xs);
+    font-family: var(--fuente-titulos);
+    font-size: 1.125rem;
+    color: var(--color-barra-texto);
+    background-color: var(--color-barra);
+}
+
+.info-gat {
+    font-weight: 600;
+    color: var(--color-gato);
+}
+
+.avis {
+    padding: var(--espacio-s);
+    font-weight: 600;
+    color: var(--color-barra-texto);
+    background-color: var(--color-destacado);
+    border: 2px solid var(--color-sombra);
+}
+
+/* Mensaje correcto del formulario (lo pone el JS) */
+.avis.ok {
+    background-color: var(--color-ok);
+}
+
+
+/* ----------------------------------------------------------
+   11. Tarifas: tabla, equipo y carta plegable
+   ---------------------------------------------------------- */
+.taula-tarifes {
+    width: 100%;
+    text-align: center;
+}
+
+.taula-tarifes caption {
+    margin-bottom: var(--espacio-xs);
+    font-style: italic;
+    color: var(--color-texto-suave);
+}
+
+.taula-tarifes th,
+.taula-tarifes td {
+    padding: var(--espacio-xs) 0.25rem;
+    border: 1px solid var(--color-borde);
+}
+
+.taula-tarifes th {
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--color-barra-texto);
+    background-color: var(--color-barra);
+}
+
+.taula-tarifes td {
+    white-space: nowrap;
+}
+
+.taula-tarifes td:first-child {
+    font-weight: 600;
+    text-align: left;
+}
+
+.taula-tarifes tr:hover td {
+    background-color: var(--color-fondo-oscuro);
+}
+
+.carta-columna ul {
+    display: grid;
+    gap: var(--espacio-xs);
+    padding-left: var(--espacio-s);
+}
+
+/* Promociones: sin viñetas, con una línea a la izquierda como el equipo */
+aside ul {
+    display: grid;
+    gap: var(--espacio-s);
+    list-style: none;
+}
+
+aside li {
+    padding-left: var(--espacio-s);
+    border-left: 2px solid var(--color-barra);
+}
+
+.equip dt {
+    margin-top: var(--espacio-s);
+    font-family: var(--fuente-titulos);
+    font-size: 1.5rem;
+    color: var(--color-destacado);
+}
+
+.equip dt:first-child {
+    margin-top: 0;
+}
+
+.equip dd {
+    padding-left: var(--espacio-s);
+    border-left: 2px solid var(--color-barra);
+}
+
+.btn-plegable {
+    width: 100%;
+    min-height: var(--alto-tactil);
+    padding: 0 var(--espacio-s);
+    font-family: var(--fuente-titulos);
+    font-size: 1.5rem;
+    text-align: left;
+    color: var(--color-barra-texto);
+    background-color: var(--color-barra);
+    border: 2px solid var(--color-sombra);
+}
+
+/* La carta está plegada hasta que se pulsa el botón */
+.plegable {
+    display: none;
+    gap: var(--espacio-m);
+}
+
+.plegable.abierto {
+    display: grid;
+}
+
+
+/* ----------------------------------------------------------
+   12. Formulario de reserva
+   ---------------------------------------------------------- */
+.formulari fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-xs);
+    border: none;
+}
+
+.formulari legend {
+    margin-bottom: var(--espacio-s);
+    font-family: var(--fuente-titulos);
+    font-size: 1.5rem;
+    color: var(--color-destacado);
+}
+
+.formulari label {
+    margin-top: var(--espacio-xs);
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: var(--alto-tactil);
+    padding: var(--espacio-xs);
+    color: #000000;
+    background-color: #FFFFFF;
+    border: 2px solid var(--color-borde);
+}
+
+textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-destacado);
+}
+
+/* Validación mientras se escribe: rojo si está mal y verde si está bien */
+input:focus:invalid,
+select:focus:invalid {
+    border-color: var(--color-error);
+}
+
+input:focus:valid,
+select:focus:valid {
+    border-color: var(--color-ok);
+}
+
+.ajuda {
+    font-size: 0.875rem;
+    color: var(--color-texto-suave);
+}
+
+.casella {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-xs);
+    margin-top: var(--espacio-xs);
+}
+
+.casella input {
+    width: 24px;
+    min-height: 24px;
+    flex-shrink: 0;
+}
+
+.casella label {
+    margin-top: 0;
+}
+
+.formulari-botons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-s);
+    margin-top: var(--espacio-s);
+}
+
+.reserves-contingut ol {
+    display: grid;
+    gap: var(--espacio-xs);
+    padding-left: var(--espacio-m);
+}
+
+
+/* ----------------------------------------------------------
+   13. Modo claro (el JS añade la clase "modo-claro" al body)
+   ---------------------------------------------------------- */
+body.modo-claro {
+    --color-fondo: #C0C0C0;
+    --color-fondo-oscuro: #D4D4D4;
+    --color-barra: #0000AA;
+    --color-barra-texto: #FFFFFF;
+    --color-menu: #E0E0E0;
+    --color-menu-texto: #0000AA;
+    --color-activa-fondo: #0000AA;
+    --color-activa-texto: #FFFFFF;
+    --color-texto: #202020;
+    --color-texto-suave: #404040;
+    --color-destacado: #0000AA;
+    --color-boton: #AA0000;
+    --color-boton-texto: #FFFFFF;
+    --color-gato: #C2185B;
+    --color-borde: #606060;
+    --color-error: #AA0000;
+    --color-ok: #008800;
+    --color-sombra: #404040;
+    --degradado-barra: linear-gradient(90deg, #0000AA, #000088);
+    --degradado-hero: linear-gradient(160deg, #E8E8E8 0%, #C0C0C0 60%, #A8A8A8 100%);
+}
+
+body.modo-claro .avis.ok {
+    color: #FFFFFF;
+}
+
+
+/* ----------------------------------------------------------
    Escritorio: a partir de 768px
    ---------------------------------------------------------- */
 @media (min-width: 768px) {
@@ -340,5 +781,19 @@ main {
     .tarifes-contingut,
     .reserves-contingut {
         grid-template-columns: 2fr 1fr;
+    }
+
+    #qui-som img {
+        float: right;
+        width: 45%;
+        margin: 0 0 var(--espacio-s) var(--espacio-m);
+    }
+
+    .plegable.abierto {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .formulari-botons .boton {
+        min-width: 10rem;
     }
 }
