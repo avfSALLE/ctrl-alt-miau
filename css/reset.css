@@ -1,6 +1,6 @@
-/* ---------------------------------------------------------
+/* ==========================================================
    Reset: pone a cero los estilos por defecto del navegador
-   --------------------------------------------------------- */
+   ========================================================== */
 
 /* El ancho y el alto incluyen el padding y el borde */
 *,
@@ -49,4 +49,10 @@ button {
 
 table {
     border-collapse: collapse;
+}
+
+/* Los elementos con el atributo hidden no se ven nunca,
+   aunque tengan otro display en la hoja de estilos */
+[hidden] {
+    display: none !important;
 }
