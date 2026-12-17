@@ -25,7 +25,7 @@ const textos = {
         horaViernes: "Els divendres pots reservar de 16:00 a 23:00.",
         horaSabado: "Els dissabtes pots reservar de 10:00 a 13:00 i de 17:00 a 23:00.",
         horaDomingo: "Els diumenges pots reservar de 10:00 a 13:00.",
-        reservaOk: "Assoliment desbloquejat: reserva enviada! T'enviarem la confirmació a "
+        reservaOk: "Reserva enviada! T'enviarem la confirmació a "
     },
     es: {
         modoClaro: "Modo claro",
@@ -42,7 +42,7 @@ const textos = {
         horaViernes: "Los viernes puedes reservar de 16:00 a 23:00.",
         horaSabado: "Los sábados puedes reservar de 10:00 a 13:00 y de 17:00 a 23:00.",
         horaDomingo: "Los domingos puedes reservar de 10:00 a 13:00.",
-        reservaOk: "Logro desbloqueado: ¡reserva enviada! Te enviaremos la confirmación a "
+        reservaOk: "¡Reserva enviada! Te enviaremos la confirmación a "
     }
 };
 

@@ -158,7 +158,7 @@ En **Tarifes**, los precios y las promociones se ven siempre, y los detalles est
 
 ### Formulario de reserva
 
-El formulario usa la validación del navegador (campos obligatorios, correo, longitud del nombre, hora mínima y máxima), y los campos se ponen en rojo o en verde mientras se escribe. Al enviarlo, el JavaScript comprueba además el día y la hora: no deja reservar en lunes ni en fechas pasadas, y cada día solo dentro de su horario, hasta una hora antes de cerrar. Si todo está bien, sale el mensaje *Assoliment desbloquejat: reserva enviada!*
+El formulario usa la validación del navegador (campos obligatorios, correo, longitud del nombre, hora mínima y máxima), y los campos se ponen en rojo o en verde mientras se escribe. Al enviarlo, el JavaScript comprueba además el día y la hora: no deja reservar en lunes ni en fechas pasadas, y cada día solo dentro de su horario, hasta una hora antes de cerrar. Si todo está bien, sale el mensaje *Reserva enviada!* en verde.
 
 <img src="capturas/funcionamiento-formulario.png" alt="El mensaje de reserva enviada" width="900">
 
