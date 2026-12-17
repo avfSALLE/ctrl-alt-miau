@@ -1,9 +1,9 @@
-/* ==========================================================
+/* ----------------------------------------------------------
    Ctrl+Alt+Miau - JavaScript
    El mismo archivo sirve para las páginas en catalán y en
    castellano: los ids son iguales y los textos se eligen
    según el idioma de la página (atributo lang del html).
-   ========================================================== */
+   ---------------------------------------------------------- */
 
 // Idioma de la página: "ca" o "es"
 const idioma = document.documentElement.lang;
@@ -141,23 +141,24 @@ document.addEventListener("keydown", function (evento) {
 
 
 /* ----------------------------------------------------------
-   4. Carta plegable (tarifas)
+   4. Paneles plegables (tarifas: el equipo y la carta)
+   Cada botón abre y cierra el bloque que tiene justo debajo.
    ---------------------------------------------------------- */
-const btnCarta = document.getElementById("btn-carta");
-const carta = document.getElementById("carta");
+const botonesPlegables = document.querySelectorAll(".btn-plegable");
 
-if (btnCarta) {
-    btnCarta.addEventListener("click", function () {
-        carta.classList.toggle("abierto");
+botonesPlegables.forEach(function (boton) {
+    boton.addEventListener("click", function () {
+        const panel = boton.nextElementSibling;
+        panel.classList.toggle("abierto");
 
         // Cambia la flecha del botón
-        if (carta.classList.contains("abierto")) {
-            btnCarta.textContent = btnCarta.textContent.replace("▼", "▲");
+        if (panel.classList.contains("abierto")) {
+            boton.textContent = boton.textContent.replace("▼", "▲");
         } else {
-            btnCarta.textContent = btnCarta.textContent.replace("▲", "▼");
+            boton.textContent = boton.textContent.replace("▲", "▼");
         }
     });
-}
+});
 
 
 /* ----------------------------------------------------------

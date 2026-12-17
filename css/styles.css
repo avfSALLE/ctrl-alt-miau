@@ -1,8 +1,8 @@
-/* ==========================================================
+/* ----------------------------------------------------------
    Ctrl+Alt+Miau - Hoja de estilos
    Estética de pantalla de BIOS (paleta CGA). Mobile-first:
    primero el móvil y a partir de 768px el diseño de escritorio.
-   ========================================================== */
+   ---------------------------------------------------------- */
 
 /* ----------------------------------------------------------
    1. Variables (modo oscuro, el de por defecto)
@@ -27,6 +27,8 @@
     --color-error: #FF5555;
     --color-ok: #55FF55;
     --color-sombra: #000000;
+    --color-amarillo: #FFFF55;   /* el mismo amarillo en los dos modos */
+    --color-hover: #000080;      /* fondo del menú al pasar el ratón */
 
     /* Degradados */
     --degradado-barra: linear-gradient(90deg, #00AAAA, #008888);
@@ -169,7 +171,7 @@ h3 {
 
 /* Página en la que estamos: pestaña invertida, como en la BIOS */
 .menu a.activa {
-    color: var(--color-activa-texto);
+    color: var(--color-amarillo);
     background-color: var(--color-activa-fondo);
 }
 
@@ -205,6 +207,7 @@ main {
     gap: var(--espacio-l);
     align-items: center;
     padding: var(--espacio-l) var(--espacio-s);
+    color: var(--color-texto);
     background: var(--degradado-hero);
     border: 3px double var(--color-borde);
 }
@@ -339,8 +342,8 @@ main {
 }
 
 .menu a:hover {
-    color: var(--color-activa-texto);
-    background-color: var(--color-fondo-oscuro);
+    color: #FFFFFF;
+    background-color: var(--color-hover);
 }
 
 .pie-teclas a:hover .tecla {
@@ -465,7 +468,7 @@ body.modo-claro .local-nit {
 .btn-zona.activa {
     color: var(--color-activa-texto);
     background-color: var(--color-activa-fondo);
-    border-color: var(--color-destacado);
+    border-color: var(--color-amarillo);
 }
 
 #comptador {
@@ -481,12 +484,6 @@ body.modo-claro .local-nit {
     padding: var(--espacio-s);
     background-color: var(--color-fondo-oscuro);
     border: 2px solid var(--color-borde);
-    transition: transform 0.2s, border-color 0.2s;
-}
-
-.targeta-gat:hover {
-    transform: translateY(-4px);
-    border-color: var(--color-destacado);
 }
 
 .targeta-gat img {
@@ -559,10 +556,6 @@ body.modo-claro .local-nit {
     text-align: left;
 }
 
-.taula-tarifes tr:hover td {
-    background-color: var(--color-fondo-oscuro);
-}
-
 .carta-columna ul {
     display: grid;
     gap: var(--espacio-xs);
@@ -603,7 +596,7 @@ aside ul {
     border: 2px solid var(--color-sombra);
 }
 
-/* La carta está plegada hasta que se pulsa el botón */
+/* El equipo y la carta están plegados hasta que se pulsa su botón */
 .plegable {
     display: none;
     gap: var(--espacio-m);
@@ -711,28 +704,52 @@ select:focus:valid {
 body.modo-claro {
     --color-fondo: #C0C0C0;
     --color-fondo-oscuro: #D4D4D4;
-    --color-barra: #0000AA;
-    --color-barra-texto: #FFFFFF;
+    --color-barra: #00AAAA;
+    --color-barra-texto: #000000;
     --color-menu: #E0E0E0;
     --color-menu-texto: #0000AA;
     --color-activa-fondo: #0000AA;
     --color-activa-texto: #FFFFFF;
     --color-texto: #202020;
     --color-texto-suave: #404040;
-    --color-destacado: #0000AA;
+    --color-destacado: #AA0000;    /* lo que es amarillo en modo oscuro aquí es rojo */
     --color-boton: #AA0000;
-    --color-boton-texto: #FFFFFF;
+    --color-boton-texto: #FFFF55;
     --color-gato: #C2185B;
     --color-borde: #606060;
     --color-error: #AA0000;
     --color-ok: #008800;
     --color-sombra: #404040;
-    --degradado-barra: linear-gradient(90deg, #0000AA, #000088);
+    --degradado-barra: linear-gradient(90deg, #00AAAA, #008888);
     --degradado-hero: linear-gradient(160deg, #E8E8E8 0%, #C0C0C0 60%, #A8A8A8 100%);
 }
 
-body.modo-claro .avis.ok {
+body.modo-claro .avis {
     color: #FFFFFF;
+}
+
+/* Botones de la cabecera: iguales que en el modo oscuro */
+body.modo-claro .boton-icono {
+    color: #FFFFFF;
+    background-color: #0000AA;
+}
+
+/* Menú al revés que en modo oscuro: barra azul y pestaña activa gris */
+body.modo-claro .menu {
+    background-color: #0000AA;
+}
+
+body.modo-claro .menu a {
+    color: var(--color-amarillo);
+}
+
+body.modo-claro .menu a.activa {
+    color: #AA0000;
+    background-color: var(--color-fondo);
+}
+
+body.modo-claro .eslogan {
+    color: #0000AA;
 }
 
 
@@ -791,7 +808,8 @@ body.modo-claro .avis.ok {
         grid-template-columns: 2fr 1fr;
     }
 
-    .plegable.abierto {
+    /* La carta: bebidas y snacks en dos columnas */
+    #carta.abierto {
         grid-template-columns: 1fr 1fr;
     }
 
