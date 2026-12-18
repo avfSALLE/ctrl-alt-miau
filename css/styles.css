@@ -283,6 +283,16 @@ main {
     text-decoration: none;
 }
 
+/* Las flechas no son un enlace, pero se ven igual que las otras teclas */
+.pie-teclas > span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espacio-xs);
+    min-height: var(--alto-tactil);
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+}
+
 .tecla {
     padding: 0 var(--espacio-xs);
     color: var(--color-activa-texto);
